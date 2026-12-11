@@ -93,7 +93,7 @@ class PaymentRequestAction(ModelNormal):
         """
         return {
             'action': (str,),  # noqa: E501
-            'url_type': (str,),  # noqa: E501
+            'url_type': (str, none_type,),  # noqa: E501
             'method': (str, none_type,),  # noqa: E501
             'url': (str, none_type,),  # noqa: E501
             'qr_code': (str, none_type,),  # noqa: E501
