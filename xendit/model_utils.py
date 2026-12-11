@@ -837,6 +837,10 @@ def check_allowed_values(allowed_values, input_variable_path, input_values):
         input_values (list/str/int/float/date/datetime): the values that we
             are checking to see if they are in allowed_values
     """
+    # A nullable enum may legitimately be None. Non-nullable fields are
+    # rejected earlier by validate_and_convert_types, so None here is allowed.
+    if input_values is None:
+        return
     these_allowed_values = list(allowed_values[input_variable_path].values())
     if (isinstance(input_values, list)
             and not set(input_values).issubset(
